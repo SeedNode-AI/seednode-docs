@@ -11,7 +11,7 @@ Built on existing infrastructure — Covalent / GoldRush, Moralis, Alchemy, The 
 
 **Transparent weighted rules:** wallet age, transaction breadth and depth, protocol diversity, staking and liquidity history, asset distribution — users can see exactly why they got their score. No black box.
 
-**Lightweight machine learning:** small models (XGBoost / LightGBM) for anomaly detection — catching score farming, sybil attacks, and bot clusters that rule-based scoring alone can be gamed around. Training and inference need no GPU; an ordinary cloud server suffices. This is where "AI" earns its place rather than being a label. (Roadmap — not yet active in the live V1 scoring engine, which ships rules-only; this layer activates once there's a real, labeled population of scores to train against.)
+**Lightweight machine learning (planned for V1.1):** small models (XGBoost / LightGBM) for anomaly detection — catching score farming, sybil attacks, and bot clusters that rule-based scoring alone can be gamed around. It would only attach risk flags for review and would never change the underlying score. Training and inference need no GPU; an ordinary cloud server suffices. (Roadmap — not yet active in the live V1 scoring engine, which ships rules-only; this layer activates once there's a real, labeled population of scores to train against.)
 
 ## 3.3 Optional LLM Interpretation Layer
 
@@ -21,7 +21,7 @@ Off-the-shelf large language models via API (not self-hosted, not self-trained) 
 
 Rings are issued as soulbound tokens / verifiable credentials, written to the user's address — non-transferable, non-sellable.
 
-In V1, scores are co-signed and anchored by a small set of publicly identified, reputationally accountable signers (initially the team itself, later 1–2 trusted partners). We state the current trust assumption plainly — no pretending to be "fully decentralized" — and expand toward a stake-based validator network on the roadmap. We deliberately do not use an "anyone can run a node" model (see [Appendix A](/appendix-a)).
+In V1, scores are signed and anchored using SeedNode's own single issuance key. We state the current trust assumption plainly — no pretending to be "fully decentralized" — and the roadmap calls for expanding this to a small set of publicly identified, reputationally accountable co-signers, and eventually a stake-based validator network. We deliberately do not use an "anyone can run a node" model (see [Appendix A](/appendix-a)).
 
 ## 3.5 Cost Structure (V1 Estimate)
 
